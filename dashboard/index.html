@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Token Radar R11 — best token launch radar</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>TOKEN RADAR <span class="r11">R11</span></h1>
+    <p class="tag">Every pre-token protocol priced from the frozen snapshot — 758 protocols, 14 Nov 2026. No names typed in by hand: the curve, the odds and the farm plans are all computed from the snapshot itself.</p>
+    <p class="cover" id="cover">Loading radar data…</p>
+    <p class="sub" id="coversub"></p>
+  </div>
+  <div class="pill" id="statuspill">—</div>
+</header>
+
+<section class="strip" id="integrity">Integrity strip — checking…</section>
+
+<section class="controls">
+  <label>Deposit <select id="deposit"><option value="1000" selected>$1,000</option><option value="10000">$10,000</option></select></label>
+  <label>Drop share <select id="share"><option value="0.035" selected>3.5%</option><option value="0.07">7%</option><option value="0.14">14%</option></select></label>
+  <label>Tier <select id="tier"><option value="">All tiers</option><option>ROBUST</option><option>FARM</option><option>THIN</option><option>SKIP</option></select></label>
+  <label>Search <input id="q" type="text" placeholder="name or slug"></label>
+  <label>Sort <select id="sort"><option value="ev" selected>Expected value</option><option value="implied">Implied value</option><option value="odds">Launch odds</option><option value="net">Net $/hr</option><option value="tvl">TVL</option></select></label>
+</section>
+
+<section class="kpis" id="kpis"></section>
+
+<section class="panel">
+  <h2>Value curve — TVL vs market cap <span class="hint">95 priced peers (solid) · 198 pre-token board rows (hollow, projected on the curve)</span></h2>
+  <div id="scatter"></div>
+  <p class="note" id="curvenote"></p>
+</section>
+
+<section class="panel">
+  <h2>Board — 198 pre-token protocols, ranked by expected value <span class="hint">Click a row for its detail view: nearest held-out peers, farm plan, net waterfall.</span></h2>
+  <table id="board">
+    <thead><tr><th>#</th><th>Protocol</th><th>TVL</th><th>7d</th><th>Age</th><th>Implied</th><th>Odds</th><th>Expected value</th><th>Tier</th><th>Net $/hr</th><th>$1K net</th><th>Pays from</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</section>
+
+<section class="panel detail" id="detail"></section>
+
+<section class="panel">
+  <h2>Model proof — every claim below is recomputed from the snapshot at run time</h2>
+  <div id="proof"></div>
+</section>
+
+<section class="panel">
+  <h2>Farm allocator — one deposit, fifteen farms</h2>
+  <p class="note">Top 5 ROBUST get 50% of the deposit, top 5 FARM get 30%, top 5 THIN get 20%, split evenly inside each tier. Change the deposit or the drop share above and this table recomputes.</p>
+  <table id="alloc"><thead><tr><th>Protocol</th><th>Tier</th><th>Allocation</th><th>Gross</th><th>Gas</th><th>Net</th></tr></thead><tbody id="allocrows"></tbody></table>
+  <p class="note" id="alloctotal"></p>
+  <p class="note" id="tbill"></p>
+</section>
+
+<section class="panel dim">
+  <h2>Set aside — 144 protocols priced, not ranked</h2>
+  <p class="note">These protocols have no token either, but the watchlist rules set them aside (exchange, bridge, wrapped, staked, or versioned name — or they fall below the top 158 by TVL). Their implied values are shown dimmed as a benchmark of the same model, never mixed into the board.</p>
+  <table id="aside"><thead><tr><th>Protocol</th><th>TVL</th><th>Implied</th><th>Odds</th><th>EV</th><th>Why set aside</th></tr></thead><tbody id="asiderows"></tbody></table>
+</section>
+
+<footer>
+  <h2>How to read this radar</h2>
+  <p id="methods"></p>
+  <p>Snapshot: 758 DefiLlama protocols, as_of 14 Nov 2026, floor $50M. Board = 40 watchlist rows + the 158 largest eligible pre-token rows. Live = 416 protocols with a token. Set aside = 144. 758 = 198 + 416 + 144, every protocol accounted for.</p>
+  <p>Assumptions, stated plainly: your share of the farmed pool = deposit / (10% of TVL). Gross = expected value x drop share x your share. Net = gross − gas. Gas per transaction by chain class: Ethereum $6, Solana $0.01, L2 $0.08, BSC $0.15, other $0.50. T-bill rate 4.25% a year is a stated assumption for the risk-free comparison. Nothing here is a promise that a token launches.</p>
+</footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
